@@ -1,6 +1,13 @@
 import React from 'react';
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
+import carbonFootstepsImg from '../../assets/project-images/carbon-footsteps.png';
+import bugBashImg from '../../assets/project-images/bug-bash.png';
+import techBlogImg from '../../assets/project-images/tech-blog.png';
+import noteTakerImg from '../../assets/project-images/note-taker.png';
+import workoutzenImg from '../../assets/project-images/workoutzen.png';
+import weathersitescreenshotImg from '../../assets/project-images/weathersitescreenshot.png';
+import quizImg from '../../assets/project-images/quiz.png';
 
 // function that renders the Portfolio component
 function Portfolio() {
@@ -8,7 +15,7 @@ function Portfolio() {
 const projects =[
     {
       name: 'Carbon Footsteps',
-      src: require('../../assets/project-images/carbon-footsteps.png'),
+      src: carbonFootstepsImg,
       description: "An application for an enviromentally-conscious user who wants to calculate their carbon footprint and learn more about how to offset it in order to positively impact the world's climate.",
       gitHub: 'https://github.com/nmsiegel1/carbon-footprint',
       liveSite: 'https://carbon-footsteps.herokuapp.com/'
@@ -16,42 +23,42 @@ const projects =[
     },
     {
         name: 'Bug Bash',
-        src: require('../../assets/project-images/bug-bash.png'),
+        src: bugBashImg,
         description: 'An application that creates a community for new developers to share and fix their coding bugs.',
         gitHub: 'https://github.com/amklenk/New-Dev-Forum',
         liveSite: 'https://limitless-lowlands-09863.herokuapp.com/'
     },
     {
         name: 'Tech Blog',
-        src: require('../../assets/project-images/tech-blog.png'),
+        src: techBlogImg,
         description: 'An application that creates a blog site for a developer so that they can publish articles, blog posts, and their thoughts and opinions via comments',
         gitHub: 'https://github.com/amklenk/Tech-Blog',
         liveSite: 'https://desolate-temple-87705.herokuapp.com/'
     },
     {
         name: 'Note Taker',
-        src: require('../../assets/project-images/note-taker.png'),
+        src: noteTakerImg,
         description: 'An application that helps a small business owner to write and save their notes to organize and keep track of their thoughts and tasks.',
         gitHub: 'https://github.com/amklenk/Note-Taker',
         liveSite: 'https://morning-escarpment-45926.herokuapp.com/'
     },
     {
         name: 'Workout Zen',
-        src: require('../../assets/project-images/workoutzen.png'),
+        src: workoutzenImg,
         description: 'An application to help someone learn how to exercise in a low-stress environment.',
         gitHub: 'https://github.com/amklenk/Workout-Zen',
         liveSite: 'https://amklenk.github.io/Workout-Zen/'
     },
     {
         name: 'Weather Dashboard',
-        src: require('../../assets/project-images/weathersitescreenshot.png'),
+        src: weathersitescreenshotImg,
         description: 'An application to help a traveler find the current weather and five-day forecast wherever they go',
         gitHub: 'https://github.com/amklenk/Weather-Dashboard',
         liveSite: 'https://amklenk.github.io/Weather-Dashboard/'
     },
     {
         name: 'Code Quiz',
-        src: require('../../assets/project-images/quiz.png'),
+        src: quizImg,
         description: 'An application to help a novice coder learn more about DOM manipulation.',
         gitHub: 'https://github.com/amklenk/Code-Quiz',
         liveSite: 'https://amklenk.github.io/Code-Quiz/'

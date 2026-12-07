@@ -1,4 +1,16 @@
 import React from 'react';
+import htmlImg from '../../assets/skill-icons/html.png';
+import cssImg from '../../assets/skill-icons/css.png';
+import bootstrapImg from '../../assets/skill-icons/bootstrap.png';
+import tailwindImg from '../../assets/skill-icons/tailwind.png';
+import gitImg from '../../assets/skill-icons/git.png';
+import jsImg from '../../assets/skill-icons/js.png';
+import nodeImg from '../../assets/skill-icons/node.png';
+import mysqlImg from '../../assets/skill-icons/mysql.png';
+import sequelizeImg from '../../assets/skill-icons/sequelize.png';
+import mongoImg from '../../assets/skill-icons/mongo.png';
+import mongooseImg from '../../assets/skill-icons/mongoose.png';
+import reactImg from '../../assets/skill-icons/react.png';
 
 // funciton to render the Skills component
 function Skills(){
@@ -6,51 +18,51 @@ function Skills(){
     const icons = [
         {
         name: "HTML",
-        src: require('../../assets/skill-icons/html.png')
+        src: htmlImg
          },
          {
             name: 'CSS',
-            src: require('../../assets/skill-icons/css.png')
+            src: cssImg
          },
          {
             name: 'Bootstrap',
-            src: require('../../assets/skill-icons/bootstrap.png')
+            src: bootstrapImg
          },
          {
             name: 'Tailwind',
-            src: require('../../assets/skill-icons/tailwind.png')
+            src: tailwindImg
          },
          {
             name: 'Git',
-            src: require('../../assets/skill-icons/git.png')
+            src: gitImg
          },
          {
             name: 'JavaScript',
-            src: require('../../assets/skill-icons/js.png')
+            src: jsImg
          },
          {
             name: 'Node',
-            src: require('../../assets/skill-icons/node.png')
+            src: nodeImg
          },
          {
             name: 'MySQL',
-            src: require('../../assets/skill-icons/mysql.png')
+            src: mysqlImg
          },
          {
             name: 'Sequelize',
-            src: require('../../assets/skill-icons/sequelize.png')
+            src: sequelizeImg
          },
          {
             name: 'MongoDB',
-            src: require('../../assets/skill-icons/mongo.png')
+            src: mongoImg
          },
          {
             name: 'Mongoose',
-            src: require('../../assets/skill-icons/mongoose.png')
+            src: mongooseImg
          },
          {
             name: 'React',
-            src: require('../../assets/skill-icons/react.png')
+            src: reactImg
          }
     ];
 

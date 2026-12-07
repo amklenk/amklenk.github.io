@@ -42,10 +42,10 @@ function Contact() {
       return;
     }
 
-    const serviceId = process.env.REACT_APP_SERVICE_ID;
-    const templateId = process.env.REACT_APP_TEMPLATE_ID;
+    const serviceId = import.meta.env.VITE_SERVICE_ID;
+    const templateId = import.meta.env.VITE_TEMPLATE_ID;
     // userId is your EmailJS public key; passing it here means no separate init() call is needed
-    const userId = process.env.REACT_APP_USER_ID;
+    const userId = import.meta.env.VITE_USER_ID;
 
     // these keys must match the variable names in the EmailJS template
     const templateParams = {

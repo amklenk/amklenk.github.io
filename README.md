@@ -55,11 +55,11 @@ Contact:
 Resume:
 ![Resume Section](./src/assets/README-images/resume.png)
 
-The public directory contains the index.html file, where the root div (from index.js in the root of src) is rendered. The src folder contains the assets directory, the components directory, the utils directory, App.js (where all of the components are rendered), index.css (the main style sheet), index.js (for rendering App), and the reportWebVitals file. The assets directory contains the directories for the project images, the skills icons, the footer icons, and the README images. The components directory contains directories for each component that contains an index.js for rendering each. The utils directory contains a helper function for validating an email address. The app is run in the terminal by typing
+The app is built with [Vite](https://vite.dev/). The index.html file in the root of the project contains the root div, where the app (from main.jsx in the root of src) is rendered, and vite.config.js holds the build settings. The src folder contains the assets directory, the components directory, the utils directory, App.jsx (where all of the components are rendered), index.css (the main style sheet), main.jsx (for rendering App), and the reportWebVitals file. The assets directory contains the directories for the project images, the skills icons, the footer icons, and the README images. The components directory contains directories for each component that contains an index.jsx for rendering each. The utils directory contains a helper function for validating an email address. The app is run in the terminal by typing
 `````````
 npm start
 `````````
-into the command line. This will turn on the server at localhost:3001. The app can also be run by visiting the live site, see the link in the Links section. To run EmailJS, you will need to sign up and fill out the .env.example file with your public service id, template, id, and user id. Then change the file name to .env. 
+into the command line. This will turn on the server at localhost:3000. The app can also be run by visiting the live site, see the link in the Links section. To run EmailJS, you will need to sign up and fill out the .env.example file with your EmailJS service id, template id, and public key. Then change the file name to .env. To build the site and preview the production version locally, run `npm run build` and then `npm run preview`. To deploy to GitHub Pages, run `npm run deploy`. 
 
 ## License
 The badge at the top of the page shows that this project is licensed under MIT. The link for that license is shown below.

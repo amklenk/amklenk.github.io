@@ -19,7 +19,7 @@ return(
         <ul id="nav-ul" >
             {categories.map(name => {
                 return(
-                <li className={currentPage === name ? 'pageActive' : ''}>
+                <li key={name} className={currentPage === name ? 'pageActive' : ''}>
                     <a href={`#${name.toLowerCase()}-section`} onClick={() => handlePageChange(name)}
                     className={currentPage === name ? 'nav-link active' : 'nav-link'} style={headerStyles}>{name}</a>
                 </li>

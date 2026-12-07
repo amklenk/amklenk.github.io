@@ -2,10 +2,7 @@ import React, { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { validateEmail } from '../../utils/helpers';
-import emailjs from 'emailjs-com'
-// Do I need this?
-import { init } from 'emailjs-com';
-init(process.env.REACT_APP_USER_ID);
+import emailjs from '@emailjs/browser';
 
 // function for rendering the Contact component
 function Contact() {
@@ -59,9 +56,10 @@ function Contact() {
             emailEJS,
             messageEJS
         };
+        // userId is your EmailJS public key; passing it here means no separate init() call is needed
         emailjs.send(serviceId, templateId, templateParams, userId)
             .then(response => console.log(response))
-            .then(error => console.log(error));
+            .catch(error => console.log(error));
   
           setName('');
           setEmail('');

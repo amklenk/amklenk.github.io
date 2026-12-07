@@ -1,6 +1,4 @@
-import React, { useState } from 'react';
-// Why don't I need to import this?
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React, { useEffect, useRef, useState } from 'react';
 import Header from './components/Header';
 import About from './components/About';
 import Portfolio from './components/Portfolio';
@@ -9,33 +7,48 @@ import Skills from './components/Skills';
 import Resume from './components/Resume';
 import Footer from './components/Footer';
 
-// function that renders the application in index.js and then in index.html in public directory
+// the tabs, in nav order, and the component each one shows
+const pages = {
+  'About Me': About,
+  Portfolio: Portfolio,
+  Skills: Skills,
+  Contact: Contact,
+  Resume: Resume,
+};
+
+// function that renders the application in main.jsx and then in index.html
 function App() {
   const [currentPage, setCurrentPage] = useState('About Me');
+  const isFirstRender = useRef(true);
 
-  const renderPage = () => {
-    if (currentPage === 'About Me') {
-      return <About />;
-    }
-    if (currentPage === 'Portfolio') {
-      return <Portfolio />;
-    }
-    if (currentPage === 'Contact') {
-      return <Contact />;
-    }
-    if (currentPage === 'Skills'){
-      return <Skills />
-    }
-    return <Resume />;
-  };
+  // when the tab changes: update the browser tab title, return to the top,
+  // and move focus to the new page's main heading so screen readers announce it
+  useEffect(() => {
+    document.title = `${currentPage} | Amanda Klenk`;
 
-  const handlePageChange = (page) => setCurrentPage(page);
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    window.scrollTo({ top: 0 });
+    document.querySelector('[data-page-heading]')?.focus({ preventScroll: true });
+  }, [currentPage]);
+
+  const CurrentPage = pages[currentPage];
 
   return (
-    <div className="App">
-      <Header currentPage={currentPage} handlePageChange={handlePageChange}/>
-      {renderPage()}
-      <Footer/>
+    <div className='flex min-h-screen flex-col'>
+      <a
+        href='#main'
+        className='sr-only z-10000 rounded bg-white px-4 py-2 font-medium text-brand-navy focus:not-sr-only focus:fixed focus:top-2 focus:left-2'
+      >
+        Skip to main content
+      </a>
+      <Header pages={Object.keys(pages)} currentPage={currentPage} handlePageChange={setCurrentPage} />
+      <main id='main' tabIndex={-1} className='flex-1 focus:outline-none'>
+        <CurrentPage />
+      </main>
+      <Footer />
     </div>
   );
 }

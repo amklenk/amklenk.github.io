@@ -1,10 +1,14 @@
 import React from 'react';
+import Section from '../Section';
+
+// the PDF lives in public/resume.pdf; BASE_URL adds the /AK-React-Portfolio/ path on GitHub Pages
+// to update the resume, replace public/resume.pdf with the new file (keep the same name)
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 // function to render the Resume component
 function Resume() {
     return(
-        <section className='container mt-5 mb-5 ms-3'>
-            <h2 id='resume-title' className='row mb-3 ms-3'>Want to work with me?</h2>
+        <Section title='Resume'>
             {/* <div className='row d-flex justify-content-center'>
                 <div className='col-6'>
                     <h3>Front-End Skills</h3>
@@ -32,11 +36,31 @@ function Resume() {
                     </ul>
                 </div>
             </div> */}
-            <a href='https://onedrive.live.com/?authkey=%21APpJo8jo129CSVo&cid=6D628FD0C4F28878&id=6D628FD0C4F28878%211265&parId=6D628FD0C4F28878%21104&o=OneUp' target="_blank" rel="noopener noreferrer" id='download-link'><h4>Download My Resume</h4></a>
-            <iframe src="https://onedrive.live.com/embed?cid=6D628FD0C4F28878&resid=6D628FD0C4F28878%211265&authkey=AG-EA5uiO69JsvY&em=2" title='resume' width="75%" height="500" frameBorder="0" scrolling="no"></iframe>
-        </section>
-)
-
+            <p className='mb-4 text-lg'>Want to work with me?</p>
+            <a
+                href={resumeUrl}
+                download='Amanda-Klenk-Resume.pdf'
+                className='mb-6 inline-block rounded bg-brand-slate px-6 py-2 font-bold text-white transition-colors hover:bg-brand-slate-dark hover:text-brand-orange'
+            >
+                Download My Resume<span className='sr-only'> (PDF)</span>
+            </a>
+            {/* shows the PDF inline; browsers that can't display PDFs (e.g. many phones) get a link instead */}
+            <object
+                data={resumeUrl}
+                type='application/pdf'
+                aria-label='Amanda Klenk resume'
+                className='h-125 w-full rounded border-2 border-brand-sky sm:h-225'
+            >
+                <p className='p-4'>
+                    Your browser can't show the resume here.{' '}
+                    <a href={resumeUrl} target='_blank' rel='noopener noreferrer' className='font-bold text-brand-orange-text underline'>
+                        Open the resume PDF<span className='sr-only'> (opens in a new tab)</span>
+                    </a>
+                    .
+                </p>
+            </object>
+        </Section>
+    )
 }
 
 export default Resume;

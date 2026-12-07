@@ -1,324 +1,83 @@
-:root {
-  --primary-color: rgba(19, 35, 48, 0.5);
-  --secondary-color: #F28C28;
-  --tertiary-color: #0d1821;
-  --quarternary-color: #fff;
-  --box-shadow-glow: 0 0 5px 5px #fff;
-  --default-margin: 10px;
-  --tile-border: 2px solid ##d6e3f8;
+@import "tailwindcss";
+
+/*
+  Brand colors, based on the original HTML portfolio.
+  Each becomes a Tailwind utility, e.g. bg-brand-slate, text-brand-orange-text.
+
+  Contrast notes (WCAG AA needs 4.5:1 for normal text, 3:1 for large text and UI parts):
+  - brand-orange on white is only 2.45:1, so never use it for text on light backgrounds.
+    Use brand-orange-text (5.02:1 on white) instead.
+  - brand-orange on brand-slate-dark is 5.13:1, so it is fine for text there.
+  - white on brand-slate is 9.17:1; brand-navy on brand-sky is 13.85:1.
+*/
+@theme {
+  --color-brand-navy: #0d1821;
+  --color-brand-slate: #344966;
+  --color-brand-slate-dark: #24344b;
+  --color-brand-sky: #d6e3f8;
+  --color-brand-orange: #f28c28;
+  --color-brand-orange-text: #b45309;
+
+  --color-wave-1: #4e6d99;
+  --color-wave-2: #3d5577;
+  --color-wave-3: #2b3d55;
+
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-glow: 0 0 5px 5px #fff;
 }
 
-/*browser styling*/
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-/*end broswer styling*/
-
-/* App styling */
-.App{
-  background-color: var(--tertiary-color);
-  color: var(--quarternary-color);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-/* App styling */
-
-/*header*/
-
-.nav-name{
-  margin-bottom: 0 !important;
-}
-
-.nav-links li {
-  list-style: none;
-  color: var(--quarternary-color);
-  display: inline-block;
-  margin: 5px 10px 5px 10px;
-  font-size: 20px;
-}
-
-.nav-links li:hover {
-  box-shadow: var(--box-shadow-glow);
-}
-
-.nav-links li a:hover {
-  color: var(--primary-color);
-  font-weight: bold;
-}
-
-#header,
-#footer {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-#header {
-  background-color: var(--primary-color);
-  justify-content: space-between;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  z-index: 9999;
-  color: var(--quarternary-color);
-  padding: 5px 10px;
-}
-.pageActive{
-  border-bottom: 2px dotted var(--secondary-color);
-}
-
-#nav-ul{
-  margin-bottom: 0  !important;
-}
-
-#ak-logo {
-  width: 70px;
-}
-/*end header styling*/
-
-/* About section styling */
-.dots-vert{
-height: 50%;
-}
-
-#bioinfodiv {
-  display: flex;
-  margin: 20px auto;
-  width: 80%;
-}
-
-#about-title{
-  color: var(--secondary-color);
-  font-size: 100px;
-}
-
-#about-text {
-  text-align: right;
-  margin-right: 20px;
-  align-self: center;
-  font-weight: bold;
-  font-size: 1.25em;
-}
-
-#about-text a:hover{
-  box-shadow: var(--box-shadow-glow);
-}
-
-#port-photo{
-  width: 33%;
-  height: 50%;
-  box-shadow: var(--box-shadow-glow);
-}
-/* About section end */
-
-/* Portfolio styling section */
-.port-card{
-  background-color: rgba(19, 35, 48, 1) !important;
-  width: 25em !important;
-  box-shadow: var(--box-shadow-glow);
-}
-
-.btn{
-  background-color: var(--tertiary-color) !important;
-  color: var(--secondary-color) !important;
-}
-
-.btn:hover{
-  box-shadow: var(--box-shadow-glow);
-}
-
-#portfolio-title, #contact-title, #resume-title, #skills-title{
-  color: var(--secondary-color);
-  font-size: 50px;
-  text-align: left;
-}
-/* Portfolio styling end */
-
-/* Skills section styling */
-.icon-title {
-  font-size: 20px;
-  text-align: center;
-}
-
-.skill-icon{
-  height: 100px;
-}
-
-#Mongoose {
-  height: 80px;
-}
-/* Skills styling end */
-
-/* Resume styling section */
-iframe{
-  margin: 0 auto;
-}
-
-#download-link{
-  text-decoration: none;
-  color: var(--secondary-color)
-}
-
-#download-link:hover{
-  color: var(--quarternary-color);
-}
-
-/* Resume styling end */
-
-/* Footer section styling */
-#footer{
-  bottom: 0;
-  margin-top: auto;
-  width: 100%;
-}
-
-.contact-links {
-  margin: var(--default-margin) auto var(--default-margin) auto;
-}
-
-.contact-links img {
-  width: 50px;
-  height: 50px;
-  margin: var(--default-margin);
-  color: var(--primary-color);
-}
-
-.contact-links img:hover {
-  box-shadow: var(--box-shadow-glow);
-}
-/* Footer section end */
-
-/* Media Queries */
-@media screen and (max-width: 1086px) {
-  .dots-vert{
-    height: 300px;
-    }
-
-  #about-title{
-    font-size: 80px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
 
-  #port-photo{
-    height: 100%;
+  body {
+    @apply bg-white text-brand-navy;
   }
 
-  #about-text{
-    font-size: 17px;
+  /* one consistent, highly visible focus ring for keyboard users */
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-brand-orange-text;
   }
 }
 
-@media screen and (max-width: 992px) {
-  .port-card{
-    width: 50em !important;
+/* wave animation from the original HTML portfolio's hero */
+@keyframes move-forever {
+  0% {
+    transform: translate(-90px, 0%);
+  }
+  100% {
+    transform: translate(85px, 0%);
   }
 }
 
-@media screen and (max-width: 920px) {
-  .dots-vert{
-    height: 250px;
-    }
-
-  #about-title{
-    font-size: 70px;
-  }
-
-  #about-text{
-    font-size: 15px;
-  }
+.waves > use {
+  animation: move-forever 12s linear infinite;
+}
+.waves > use:nth-child(1) {
+  animation-delay: -2s;
+}
+.waves > use:nth-child(2) {
+  animation-delay: -2s;
+  animation-duration: 5s;
+}
+.waves > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 3s;
 }
 
-@media screen and (max-width: 830px) {
-  .dots-vert{
-    height: 200px;
-    }
-
-  .port-card{
-    width: 40em !important;
-  }
-
-  #about-text{
-    font-size: 15px;
-  }
-
-  #about-title{
-    font-size: 60px;
-  }
+/* the hero's pause button stops the waves (WCAG 2.2.2: moving content must be pausable) */
+.waves.paused > use {
+  animation-play-state: paused;
 }
 
-@media screen and (max-width: 768px) {
-  #about-div{
-    justify-content: center;
+/* respect visitors who ask their device to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-}
-
-@media screen and (max-width: 670px) {
-  .port-card{
-    width: 35em !important;
-  }
-
-  #port-photo{
-    width: 40%;
-  }
-}
-
-@media screen and (max-width: 585px) {
-  .port-card{
-    width: 30em !important;
-  }
-}
-
-@media screen and (max-width: 576px) {
-#about-div{
-  flex-wrap: wrap;
-}
-
-#about-title{
-  font-size: 50px;
-}
-}
-
-@media screen and (max-width: 545px){
-  .nav-links li {
-    font-size: 17px;
-  }
-}
-
-@media screen and (max-width: 494px) {
-  .contact-links img {
-    width: 40px;
-    height: 40px;
-  }
-
-  #ak-logo {
-    width: 50px;
-  }
-
-  #port-photo{
-    width: 60%;
-  }
-}
-
-@media screen and (max-width: 467px){
-  #ak-logo {
-    width: 35px;
-  }
-
-  #skills-title, #resume-title{
-    font-size: 40px;
-  }
-}
-
-
-@media screen and (max-width: 435px){
-  .nav-links li {
-    font-size: 15px;
-  }
-
-  #ak-logo {
-    width: 40px;
+  .waves > use {
+    animation: none;
   }
 }

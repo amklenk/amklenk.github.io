@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import Button from 'react-bootstrap/Button';
-import Form from 'react-bootstrap/Form';
 import { validateEmail } from '../../utils/helpers';
+import Section from '../Section';
 import emailjs from '@emailjs/browser';
 
 // returns an error message for a field, or '' if the value is valid
@@ -17,8 +16,15 @@ function Contact() {
   // one source of truth for the form fields (keys match each input's name)
   const [formState, setFormState] = useState({ Name: '', Email: '', Message: '' });
   const [errorMessage, setErrorMessage] = useState('');
+  // which field the error belongs to, so it can be marked invalid for screen readers
+  const [errorField, setErrorField] = useState('');
   const [emailSent, setEmailSent] = useState(false);
   const [isSending, setIsSending] = useState(false);
+
+  function showError(fieldName, message) {
+    setErrorField(message ? fieldName : '');
+    setErrorMessage(message);
+  }
 
   // keep the input value in state as the user types
   function handleChange(event) {
@@ -27,18 +33,24 @@ function Contact() {
 
   // validate a single field when the user leaves it
   function handleBlur(event) {
-    setErrorMessage(getFieldError(event.target.name, event.target.value));
+    const { name, value } = event.target;
+    const message = getFieldError(name, value);
+    // don't clear another field's error just because this field is fine
+    if (message || errorField === name) {
+      showError(name, message);
+    }
   }
 
   // validate every field, then send through EmailJS
   function handleSubmit(event) {
     event.preventDefault();
 
-    const firstError = Object.keys(formState)
-      .map(fieldName => getFieldError(fieldName, formState[fieldName]))
-      .find(error => error);
-    if (firstError) {
-      setErrorMessage(firstError);
+    const firstInvalidField = Object.keys(formState)
+      .find(fieldName => getFieldError(fieldName, formState[fieldName]));
+    if (firstInvalidField) {
+      showError(firstInvalidField, getFieldError(firstInvalidField, formState[firstInvalidField]));
+      // put the cursor where the problem is
+      event.target.elements[firstInvalidField].focus();
       return;
     }
 
@@ -55,7 +67,7 @@ function Contact() {
     };
 
     setIsSending(true);
-    setErrorMessage('');
+    showError('', '');
     emailjs.send(serviceId, templateId, templateParams, userId)
       .then(() => {
         setFormState({ Name: '', Email: '', Message: '' });
@@ -63,42 +75,67 @@ function Contact() {
       })
       .catch(error => {
         console.log(error);
-        setErrorMessage('Sorry, your message could not be sent. Please try again.');
+        showError('', 'Sorry, your message could not be sent. Please try again.');
       })
       .finally(() => setIsSending(false));
   }
 
+  const inputStyles =
+    'w-full rounded border-2 border-brand-slate bg-white px-3 py-2 text-brand-navy aria-[invalid=true]:border-red-700';
+
+  // props shared by every field: value, handlers, and the error wiring for screen readers
+  function fieldProps(fieldName) {
+    const hasError = errorField === fieldName;
+    return {
+      id: `contact-${fieldName.toLowerCase()}`,
+      name: fieldName,
+      value: formState[fieldName],
+      onChange: handleChange,
+      onBlur: handleBlur,
+      'aria-invalid': hasError,
+      'aria-describedby': hasError ? 'contact-error' : undefined,
+    };
+  }
+
   return (
-    <section>
-    <h2 id='contact-title' className='mx-5 mt-5 mb-3'>Want to know more?</h2>
-    <Form className='mx-5' onSubmit={handleSubmit} style={{width: '60%'}}>
-      <Form.Group className="mb-3" controlId="formBasicName">
-        <Form.Label>Name:</Form.Label>
-        <Form.Control type="text" placeholder="Name" name='Name' value={formState.Name} onChange={handleChange} onBlur={handleBlur} />
-      </Form.Group>
-
-      <Form.Group className="mb-3" controlId="formBasicEmail">
-        <Form.Label>Email address:</Form.Label>
-        <Form.Control type="email" name='Email' placeholder="Enter email" value={formState.Email} onChange={handleChange} onBlur={handleBlur} />
-      </Form.Group>
-
-      <Form.Group className="mb-3" controlId="exampleForm.ControlTextarea1">
-        <Form.Label>Message:</Form.Label>
-        <Form.Control as="textarea" name="Message" rows={5} value={formState.Message} onChange={handleChange} onBlur={handleBlur} />
-      </Form.Group>
-
-      {errorMessage && (
+    <Section title='Contact'>
+      <p className='mb-6 text-lg'>Want to know more? Send me a message.</p>
+      {/* noValidate: use this form's own messages instead of the browser's pop-ups */}
+      <form onSubmit={handleSubmit} noValidate className='flex max-w-xl flex-col gap-5'>
         <div>
-          <p className='error-text'>{errorMessage}</p>
+          <label htmlFor='contact-name' className='mb-1 block font-medium'>Name</label>
+          <input type='text' autoComplete='name' className={inputStyles} {...fieldProps('Name')} />
         </div>
-      )}
 
-      <Button variant="dark" type="submit" disabled={isSending} className='mb-3 border-light'>
-        {isSending ? 'Sending...' : 'Submit'}
-      </Button>
-    </Form>
-    {emailSent && <span className='ms-5'>Thank you for your message, we will be in touch in no time!</span>}
-    </section>
+        <div>
+          <label htmlFor='contact-email' className='mb-1 block font-medium'>Email address</label>
+          <input type='email' autoComplete='email' className={inputStyles} {...fieldProps('Email')} />
+        </div>
+
+        <div>
+          <label htmlFor='contact-message' className='mb-1 block font-medium'>Message</label>
+          <textarea rows={5} className={inputStyles} {...fieldProps('Message')} />
+        </div>
+
+        {/* role='alert' makes screen readers read the error out as soon as it appears */}
+        <p id='contact-error' role='alert' className='-my-2 font-medium text-red-700'>
+          {errorMessage}
+        </p>
+
+        <button
+          type='submit'
+          disabled={isSending}
+          className='cursor-pointer self-start rounded bg-brand-slate px-6 py-2 font-bold text-white transition-colors hover:bg-brand-slate-dark hover:text-brand-orange disabled:cursor-wait disabled:opacity-70'
+        >
+          {isSending ? 'Sending...' : 'Submit'}
+        </button>
+      </form>
+
+      {/* role='status' announces the confirmation politely, without interrupting */}
+      <p role='status' className='mt-4 text-lg font-medium'>
+        {emailSent && 'Thank you for your message, we will be in touch in no time!'}
+      </p>
+    </Section>
   );
 }
 

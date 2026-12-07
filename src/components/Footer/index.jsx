@@ -11,41 +11,50 @@ function Footer(){
         {
             name: 'Gmail-icon',
             src: emailIconImg,
-            href: 'mailto: amandamklenk3@gmail.com',
-            alt: 'Gmail icon'
+            href: 'mailto:amandamklenk3@gmail.com',
+            alt: 'Email Amanda'
         },
         {
             name: 'LinkedIn-icon',
             src: linkedinIconImg,
             href: 'https://www.linkedin.com/in/amanda-klenk/',
-            alt: 'LinkedIn icon'
+            alt: 'LinkedIn profile'
         },
         {
             name: 'GitHub-icon',
             src: githubIconImg,
             href: 'https://github.com/amklenk',
-            alt: 'GitHub icon'
+            alt: 'GitHub profile'
         },
         {
             name: 'FCC-icon',
             src: fCCIconImg,
             href: 'https://www.freecodecamp.org/mklenk3',
-            alt: 'freeCodeCamp icon'
+            alt: 'freeCodeCamp profile'
         }
     ]
     return(
-        <footer className='contact-links d-flex flex-column align-items-center' id='footer'>
-            <div>
-            {icons.map((icon) => (
-               <a key={icon.name} href={icon.href} target="_blank" rel="noopener noreferrer" className="btn contact-details ms-3">
-                <img id={icon.name} src={icon.src} alt={icon.alt}/>
-            </a> 
-            ))}
-            </div>
-            <div className='mb-3 text-center'>
-                <h5 className="footer-name row">AMANDA KLENK</h5>
-                &copy; 2022
-            </div>
+        <footer className='mt-auto flex flex-col items-center gap-3 bg-brand-slate-dark px-4 py-6 text-white'>
+            {/* the image alt text names each link, e.g. 'GitHub profile' */}
+            <ul className='flex flex-wrap justify-center gap-4'>
+            {icons.map((icon) => {
+                const isEmail = icon.href.startsWith('mailto:');
+                return (
+                    <li key={icon.name}>
+                        <a
+                            href={icon.href}
+                            // email links open the mail app, so they don't need a new tab
+                            {...(isEmail ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                            className='block rounded-full transition-shadow hover:shadow-glow focus-visible:outline-brand-orange'
+                        >
+                            <img src={icon.src} alt={isEmail ? icon.alt : `${icon.alt} (opens in a new tab)`} className='size-10 sm:size-12' />
+                        </a>
+                    </li>
+                );
+            })}
+            </ul>
+            <p className='text-lg tracking-wide uppercase'>Amanda Klenk</p>
+            <p>&copy; {new Date().getFullYear()}</p>
         </footer>
     )
 }

@@ -6,10 +6,8 @@
   "type": "module",
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
-    "bootstrap": "^5.3.9",
     "gh-pages": "^6.3.0",
     "react": "^19.3.1",
-    "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
     "web-vitals": "^6.2.3"
   },
@@ -22,7 +20,9 @@
     "deploy": "gh-pages -d build --nojekyll"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
     "vite": "^8.4.1"
   }
 }

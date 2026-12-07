@@ -1,6 +1,5 @@
 import React from 'react';
-import Button from 'react-bootstrap/Button';
-import Card from 'react-bootstrap/Card';
+import Section from '../Section';
 import carbonFootstepsImg from '../../assets/project-images/carbon-footsteps.png';
 import bugBashImg from '../../assets/project-images/bug-bash.png';
 import techBlogImg from '../../assets/project-images/tech-blog.png';
@@ -65,25 +64,35 @@ const projects =[
     }
 ];
 
+  const buttonStyles =
+    'inline-block rounded bg-brand-slate px-4 py-2 font-bold text-white transition-colors hover:bg-brand-slate-dark hover:text-brand-orange';
+
   return (
-    <section className='mx-5 mt-5 text-center'>
-    <h2 id='portfolio-title' className='mb-3'>Check out my work.</h2>
-    <div className='d-flex flex-wrap justify-content-lg-between justify-content-md-center justify-content-sm-center container'>
-    {projects.map((projects) => (
-    <Card className='mb-5 mx-3 col-sm-12 col-md-3 col-lg-4 port-card v-md-100' key={projects.name}>
-      <Card.Img variant='top' src= {projects.src} className='card-image' />
-      <Card.Body>
-        <Card.Title>{projects.name}</Card.Title>
-        <Card.Text>
-        {projects.description}
-        </Card.Text>
-        <a href={projects.gitHub} target='_blank' rel='noopener noreferrer'><Button className='me-3 border-light btn'>GitHub</Button></a>
-        <a href={projects.liveSite} target='_blank' rel='noopener noreferrer'><Button className='border-light btn'>Live Site</Button></a>
-      </Card.Body>
-    </Card>
-    ))}
-    </div>
-    </section>
+    <Section title='Portfolio'>
+      <ul className='grid gap-8 md:grid-cols-2'>
+      {projects.map((project) => (
+        <li key={project.name} className='flex flex-col overflow-hidden rounded-lg border-2 border-brand-sky shadow-md'>
+          <img src={project.src} alt={`Screenshot of the ${project.name} app`} className='aspect-video w-full object-cover object-top' />
+          <div className='flex flex-1 flex-col gap-2 bg-brand-sky p-4 text-brand-navy'>
+            <h2 className='text-xl font-bold'>{project.name}</h2>
+            <p className='flex-1'>{project.description}</p>
+            <div className='mt-2 flex flex-wrap gap-2'>
+              {/* the hidden text tells screen-reader users which project each link is for */}
+              <a href={project.gitHub} target='_blank' rel='noopener noreferrer' className={buttonStyles}>
+                GitHub<span className='sr-only'> repository for {project.name} (opens in a new tab)</span>
+              </a>
+              {/* projects without a working deployed site can leave liveSite out */}
+              {project.liveSite && (
+                <a href={project.liveSite} target='_blank' rel='noopener noreferrer' className={buttonStyles}>
+                  Live Site<span className='sr-only'> for {project.name} (opens in a new tab)</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </li>
+      ))}
+      </ul>
+    </Section>
   );
 }
 

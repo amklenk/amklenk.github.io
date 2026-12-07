@@ -27,15 +27,15 @@ This application is for a potential web developer to showcase their skills to an
 - [Questions](#questions)
 
 ## Installation
-Visit the GitHub repository, AK-React-Portfolio (see the link below in the Links section), to fork and clone the repository. The JSON file will have the necessary dependencies. Use
+Visit the GitHub repository, amklenk.github.io (see the link below in the Links section), to fork and clone the repository. The JSON file will have the necessary dependencies. Use
 ````````````
 npm install
 ````````````
 to install the dependencies locally.
 
 ## Links
-- [GitHub Repo](https://github.com/amklenk/AK-React-Portfolio)
-- [Deployed Application](https://amklenk.github.io/AK-React-Portfolio/)
+- [GitHub Repo](https://github.com/amklenk/amklenk.github.io)
+- [Deployed Application](https://amklenk.github.io/)
 
 ## Usage
 The following are screenshots of each rendered section of the deployed site:

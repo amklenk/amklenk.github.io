@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from '../Section';
 
-// the PDF lives in public/resume.pdf; BASE_URL adds the /AK-React-Portfolio/ path on GitHub Pages
+// the PDF lives in public/resume.pdf; BASE_URL is the site path from vite.config.js ("/" at amklenk.github.io)
 // to update the resume, replace public/resume.pdf with the new file (keep the same name)
 const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 

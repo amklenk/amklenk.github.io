@@ -17,7 +17,7 @@ const projects =[
       src: carbonFootstepsImg,
       description: "An application for an enviromentally-conscious user who wants to calculate their carbon footprint and learn more about how to offset it in order to positively impact the world's climate.",
       gitHub: 'https://github.com/nmsiegel1/carbon-footprint',
-      liveSite: 'https://carbon-footsteps.herokuapp.com/'
+      liveSite: 'https://carbon-footprint-2-26679c49665c.herokuapp.com/'
 
     },
     {
